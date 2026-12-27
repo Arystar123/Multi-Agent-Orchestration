@@ -22,7 +22,7 @@ def search_web(query: str,limit:int =5) -> list[dict]:
     """search the web with Firecrawl. Returns a list of {title,url,description}."""
     from firecrawl import Firecrawl
     
-    fc = Firecrawl(api_key=os.getenviron["FIRECRAWL_API_KEY"])
+    fc = Firecrawl(api_key=os.environ["FIRECRAWL_API_KEY"])
     response = fc.search(query,limit=limit)
     return [
         {"title": r.title or "","url": r.url or "","description": r.description or ""}
@@ -124,7 +124,7 @@ def render_output(output) -> str:
 
     return "\n\n---\n\n".join(sections) if sections else str(output)
 
-def save_report(mode: str,topic: str,ouput) -> Path:
+def save_report(mode: str,topic: str, output) -> Path:
     """write the final report to reports/<mode>-<slug>.md and return the path."""
     REPORTS_DIR.mkdir(exist_ok=True)
     path = REPORTS_DIR / f"{mode}-{slugify(topic)}.md"
